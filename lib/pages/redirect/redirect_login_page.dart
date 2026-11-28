@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:grocery_flutter/components/show_error.dart';
+import 'package:grocery_flutter/components/waiting_message_component.dart';
 import 'package:grocery_flutter/http/auth/auth_controller.dart';
 import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/state/global_state.dart';
@@ -19,21 +20,7 @@ class _RedirectLoginPageState extends State<RedirectLoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.max,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Align(
-            alignment: Alignment.center,
-            child: CircularProgressIndicator(),
-          ),
-          SizedBox.square(dimension: 10),
-          Text(statusMsg),
-        ],
-      ),
-    );
+    return Scaffold(body: WaitingMessageComponent(statusMsg));
   }
 
   @override
