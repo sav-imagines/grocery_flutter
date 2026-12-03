@@ -9,20 +9,33 @@ class CategoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.max,
-      spacing: 7,
-      children:
-          <Widget>[
-                Text(
-                  overflow: TextOverflow.clip,
-                  softWrap: false,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                  items.key,
-                ),
-              ]
-              .followedBy(items.value.map((element) => ItemCard(info: element)))
-              .toList(),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 5,
+        children:
+            <Widget>[
+                  Text(
+                    style: Theme.of(context).textTheme.titleMedium,
+                    items.key,
+                  ),
+                ]
+                .followedBy(
+                  items.value.map(
+                    (element) => Row(
+                      spacing: 7,
+                      // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Text(element.quantity.toString()),
+                        Text(element.name),
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+      ),
     );
   }
 }

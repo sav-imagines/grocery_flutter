@@ -79,10 +79,8 @@ class GroceryListHistoryPage extends ConsumerWidget {
         ),
         AsyncData(:final value) => () {
           final buckets = sortInBuckets(value).entries;
-          return ListView.separated(
-            separatorBuilder: (ctx, i) => SizedBox(height: 12),
+          return ListView.builder(
             itemCount: buckets.length,
-            // padding: EdgeInsetsGeometry.all(24),
             itemBuilder: (ctx, i) => CategoryView(items: buckets.skip(i).first),
           );
         }(),
