@@ -19,6 +19,7 @@ class RedirectGroupPage extends ConsumerWidget {
         }
       });
     });
+
     return Scaffold(
       body: switch (userInfo) {
         AsyncData() => const Center(child: Text("Redirecting.")),

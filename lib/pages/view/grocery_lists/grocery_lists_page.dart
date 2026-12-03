@@ -5,6 +5,8 @@ import 'package:grocery_flutter/pages/view/grocery_list_info/grocery_list_info_a
 import 'package:grocery_flutter/components/grocery_list_card.dart';
 
 class ViewGroceryListsPage extends ConsumerWidget {
+  const ViewGroceryListsPage({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lists = ref.watch(getAllListsProvider);
