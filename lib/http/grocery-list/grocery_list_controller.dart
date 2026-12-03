@@ -13,10 +13,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'grocery_list_controller.g.dart';
 
-// class GroceryListController {
 const String baseUrl = AuthController.baseUrl;
-// final String jwt;
-// GroceryListController(this.jwt);
 
 @Riverpod(keepAlive: true)
 Future<List<GroceryListDisplay>> getAllLists(Ref ref) async {

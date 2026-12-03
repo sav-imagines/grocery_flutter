@@ -26,15 +26,18 @@ Future<List<ShortItem>> getRequestedItems(Ref ref) async {
       .toList());
 }
 
-@Riverpod(keepAlive: true)
-Future<bool> requestItem(Ref ref, ShortItem requestItem) async {
-  final url = Uri.parse("$baseUrl/api/requests");
-  final body = RequestItemModel.fromShortItem(requestItem).toJson();
-  final response = await http.post(url, headers: usualHeaders, body: body);
-  if (!response.isSuccess()) {
-    throw Exception("Response unsuccessful");
+Future<AsyncValue<bool>> requestItem(ShortItem requestItem) async {
+  try {
+    final url = Uri.parse("$baseUrl/api/requests");
+    final body = RequestItemModel.fromShortItem(requestItem).toJson();
+    final response = await http.post(url, headers: usualHeaders, body: body);
+    if (!response.isSuccess()) {
+      return AsyncError(response.body, StackTrace.current);
+    }
+    return AsyncValue.data(true);
+  } catch (err) {
+    return AsyncError(err, StackTrace.current);
   }
-  return true;
 }
 
 @Riverpod(keepAlive: true)

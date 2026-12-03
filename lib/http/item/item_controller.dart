@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:grocery_flutter/helpers/response_success.dart';
 import 'package:grocery_flutter/http/auth/auth_controller.dart';
 import 'package:grocery_flutter/http/item/create_item_model.dart';
-import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/models/category_model.dart';
 import 'package:grocery_flutter/models/grocery_list_item_display.dart';
 import 'package:grocery_flutter/state/global_state.dart';
@@ -46,6 +45,9 @@ Future<AsyncValue<String>> createItem(Ref ref, CreateItemModel newItem) async {
 
 @Riverpod(keepAlive: true)
 Future<List<GroceryListItemDisplay>> searchItems(Ref ref, String query) async {
+  if (query.isEmpty) {
+    return [];
+  }
   final url = Uri.parse("$baseUrl/api/item/search/$query");
   final response = await http.get(
     url,

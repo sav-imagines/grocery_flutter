@@ -107,7 +107,7 @@ final class SearchItemsProvider
   }
 }
 
-String _$searchItemsHash() => r'f2d34237bdb1a66d1368cb65d9dd93eb16e52920';
+String _$searchItemsHash() => r'b181dbd285492fc4815baf360e0aa872bfafd4c4';
 
 final class SearchItemsFamily extends $Family
     with

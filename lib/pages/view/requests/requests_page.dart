@@ -111,6 +111,7 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
             setState(() {
               changedItems = [];
             });
+            return ref.refresh(getRequestedItemsProvider.future);
           },
           child: Padding(
             padding: EdgeInsets.all(5),
