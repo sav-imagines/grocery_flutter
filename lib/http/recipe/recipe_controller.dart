@@ -54,11 +54,7 @@ Future<Uint8List> getPicture(Ref ref, String fileName) async {
   return response.bodyBytes;
 }
 
-@Riverpod(keepAlive: true)
-Future<RequestResult<void>> createRecipe(
-  Ref ref,
-  CreateRecipeModel recipe,
-) async {
+Future<RequestResult<void>> createRecipe(CreateRecipeModel recipe) async {
   final uri = Uri.parse("$baseUrl/api/recipe");
   var request = http.MultipartRequest("POST", uri);
   request.fields.addEntries(recipe.toStringMap());

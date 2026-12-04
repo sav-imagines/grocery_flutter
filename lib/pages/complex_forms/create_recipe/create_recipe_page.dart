@@ -2,20 +2,27 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/components/image_source_button.dart';
+import 'package:grocery_flutter/components/show_error.dart';
+import 'package:grocery_flutter/http/item/item_controller.dart';
+import 'package:grocery_flutter/http/recipe/create_recipe_model.dart';
+import 'package:grocery_flutter/http/recipe/recipe_controller.dart';
+import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_recipe/create_recipe_args.dart';
 import 'package:grocery_flutter/models/grocery_list_item_display.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_recipe/widgets/ingredient_selection.dart';
+import 'package:grocery_flutter/pages/complex_forms/create_recipe/widgets/selected_ingredients.dart';
 import 'package:image_picker/image_picker.dart';
 
-class CreateRecipePage extends StatefulWidget {
+class CreateRecipePage extends ConsumerStatefulWidget {
   const CreateRecipePage({super.key});
 
   @override
-  State<StatefulWidget> createState() => _CreateRecipePageState();
+  ConsumerState<CreateRecipePage> createState() => _CreateRecipePageState();
 }
 
-class _CreateRecipePageState extends State<CreateRecipePage> {
+class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController instructionsController = TextEditingController();
@@ -28,18 +35,13 @@ class _CreateRecipePageState extends State<CreateRecipePage> {
   List<Image> imageViews = List.empty(growable: true);
 
   List<GroceryListItemDisplay> selectedIngredients = List.empty(growable: true);
-  List<GroceryListItemDisplay> searchIngredientsResults = List.empty(
-    growable: true,
-  );
 
   late CreateRecipeArgs? args;
 
   final carouselController = CarouselSliderController();
 
   int currentPage = 0;
-
-  // final recipeController = RecipeController(jwt!);
-  // final itemController = ItemController(jwt!);
+  String query = "";
 
   bool canSubmit() {
     return (_formKey.currentState?.validate() ?? false) &&
@@ -47,44 +49,29 @@ class _CreateRecipePageState extends State<CreateRecipePage> {
   }
 
   Future<void> submit() async {
-    return;
-    //   final response = await recipeController.createRecipe(
-    //     CreateRecipeModel(
-    //       name: nameController.text,
-    //       description: descriptionController.text,
-    //       instructions: instructionsController.text,
-    //       pictures: imageBytes,
-    //       items: selectedIngredients,
-    //     ),
-    //   );
-    //   if (!mounted) return;
-    //   if (response is RequestSuccess) {
-    //     Navigator.of(context).pop();
-    //   } else {
-    //     showError(context, response as RequestError);
-    //   }
-    // }
+    final response = await createRecipe(
+      CreateRecipeModel(
+        name: nameController.text,
+        description: descriptionController.text,
+        instructions: instructionsController.text,
+        pictures: imageBytes,
+        items: selectedIngredients,
+      ),
+    );
+    if (!mounted) return;
+    if (response is RequestSuccess) {
+      Navigator.of(context).pop();
+    } else {
+      showError(context, response as RequestError);
+    }
+    ref.invalidate(getAllRecipesProvider);
   }
 
-  // Future<void> runSearchQuery(String query) async {
-  // final RequestResult<List<GroceryListItemDisplay>> result =
-  //     await itemController.searchItems(query);
-  //   if (result is RequestSuccess<List<GroceryListItemDisplay>>) {
-  //     if (mounted) {
-  //       setState(() {
-  //         searchIngredientsResults = result.result;
-  //       });
-  //     }
-  //   } else {
-  //     Fluttertoast.showToast(msg: (result as RequestError).error);
-  //   }
-  // }
-
   void clearSearchQuery() {
+    searchQueryController.clear();
     setState(() {
-      searchIngredientsResults = List.empty();
+      query = "";
     });
-    searchQueryController.text = "";
   }
 
   void showSelectImageSource() {
@@ -192,6 +179,9 @@ class _CreateRecipePageState extends State<CreateRecipePage> {
   @override
   Widget build(BuildContext context) {
     args = ModalRoute.of(context)!.settings.arguments as CreateRecipeArgs;
+
+    final bool isSearching = query.isNotEmpty;
+    final searchResults = ref.watch(searchItemsProvider(query));
 
     var addImageButton = GestureDetector(
       onTap: () => showSelectImageSource(),
@@ -334,11 +324,9 @@ class _CreateRecipePageState extends State<CreateRecipePage> {
                                   icon: Icon(Icons.search),
                                 ),
                                 onChanged: (value) {
-                                  if (value.isNotEmpty) {
-                                    // runSearchQuery(value);
-                                  } else {
-                                    clearSearchQuery();
-                                  }
+                                  setState(() {
+                                    query = value;
+                                  });
                                 },
                               ),
                             ),
@@ -352,17 +340,20 @@ class _CreateRecipePageState extends State<CreateRecipePage> {
                             ),
                           ],
                         ),
-                        IngredientSelection(
-                          searchIngredientsResults: searchIngredientsResults,
-                          selectedIngredients: selectedIngredients,
-                          onAddItem: (e) {
-                            addItem(e);
-                            clearSearchQuery();
-                          },
-                          onRemoveItem: removeItem,
-                          onDecrementItem: decrementItem,
-                          onIncrementItem: incrementItem,
-                        ),
+                        query.isEmpty
+                            ? SelectedIngredients(
+                              selectedIngredients: selectedIngredients,
+                              onRemoveItem: removeItem,
+                              onDecrementItem: decrementItem,
+                              onIncrementItem: incrementItem,
+                            )
+                            : IngredientSelection(
+                              searchIngredientsResults: searchResults,
+                              onAddItem: (e) {
+                                addItem(e);
+                                clearSearchQuery();
+                              },
+                            ),
                       ],
                     ),
                   ),
