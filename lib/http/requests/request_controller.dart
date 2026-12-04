@@ -40,8 +40,7 @@ Future<AsyncValue<bool>> requestItem(ShortItem requestItem) async {
   }
 }
 
-@Riverpod(keepAlive: true)
-Future<bool> updateItems(Ref ref, List<ShortItem> items) async {
+Future<bool> updateItems(List<ShortItem> items) async {
   // TODO: consider a batch endpoint
   final url = Uri.parse("$baseUrl/api/requests");
   for (var item in items) {

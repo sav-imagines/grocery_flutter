@@ -21,16 +21,15 @@ class _RequestItemPageState extends ConsumerState<RequestItemPage> {
 
   void submitRequestItem(BuildContext context, ShortItem item) async {
     var result = await requestItem(item);
-    if (context.mounted) {
-      return switch (result) {
-        AsyncData() => Navigator.of(context).pop(),
-        AsyncError(:final error) => showErrorMessage(
-          context,
-          error.toString(),
-          "Failed to request item",
-        ),
-        _ => throw Exception(),
-      };
+    if (!context.mounted) return;
+    switch (result) {
+      case AsyncData():
+        ref.invalidate(getRequestedItemsProvider);
+        Navigator.of(context).pop();
+      case AsyncError(:final error):
+        showErrorMessage(context, error.toString(), "Failed to request item");
+      default:
+        throw Exception();
     }
   }
 

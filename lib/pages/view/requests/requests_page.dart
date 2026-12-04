@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:grocery_flutter/components/ingredient_card.dart';
 import 'package:grocery_flutter/http/requests/request_controller.dart';
+import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/models/short_item.dart';
 import 'package:grocery_flutter/state/global_state.dart';
 
@@ -35,32 +37,19 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
   //   }
   // }
 
-  // void updateRequests(RequestController controller) async {
-  //   final RequestResult<void> result = await controller.updateItems(
-  //     changedItems,
-  //   );
-  //   if (result is RequestSuccess<void>) {
-  //     if (mounted) {
-  //       for (var item in changedItems) {
-  //         var existingItem = requestedItems!.firstWhere((x) => x.id == item.id);
-  //         setState(() {
-  //           existingItem.quantity = item.quantity;
-  //         });
-  //         if (existingItem.quantity == 0) {
-  //           setState(() {
-  //             requestedItems!.remove(existingItem);
-  //           });
-  //         }
-  //       }
-  //       setState(() {
-  //         changedItems = [];
-  //       });
-  //     }
-  //   } else {
-  //     var errorResult = result as RequestError<void>;
-  //     Fluttertoast.showToast(msg: "Error '${errorResult.error}' >:[");
-  //   }
-  // }
+  Future<bool> updateRequests() async {
+    final bool success = await updateItems(changedItems);
+    if (!mounted) return false;
+    if (!success) {
+      var errorResult = success as RequestError<void>;
+      Fluttertoast.showToast(msg: "Error '${errorResult.error}' >:[");
+    } else {
+      setState(() {
+        changedItems = [];
+      });
+    }
+    return success;
+  }
 
   updateItem(ShortItem item, int newQuantity) {
     if (mounted) {
@@ -97,8 +86,10 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
           ),
           changedItems.isNotEmpty
               ? FloatingActionButton(
-                onPressed:
-                    () async => ref.refresh(getRequestedItemsProvider.future),
+                onPressed: () async {
+                  if (!await updateRequests()) return;
+                  return ref.refresh(getRequestedItemsProvider.future);
+                },
                 child: Icon(Icons.save),
               )
               : SizedBox.shrink(),
