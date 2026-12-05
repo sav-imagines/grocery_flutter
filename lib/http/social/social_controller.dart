@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:core';
 
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:grocery_flutter/helpers/response_success.dart';
 import 'package:grocery_flutter/http/auth/auth_controller.dart';
 import 'package:grocery_flutter/http/social/group_info.dart';
@@ -54,6 +55,7 @@ Future<UserInfo> getMyInfo(Ref ref) async {
 
 @Riverpod(keepAlive: true)
 Future<List<UserInfo>> getUsersByName(Ref ref, String name) async {
+  if (name.isEmpty) return [];
   final uri = Uri.parse("$baseUrl/api/user/$name");
   final response = await http.get(
     uri,
@@ -64,7 +66,8 @@ Future<List<UserInfo>> getUsersByName(Ref ref, String name) async {
   );
   if (!response.isSuccess())
     throw Exception("Api returned ${response.statusCode}");
-  return (jsonDecode(response.body) as List)
+  for (int i = 0; i < 10; i++) print("");
+  return (jsonDecode(response.body) as List<dynamic>)
       .map((e) => UserInfo.fromJson(e))
       .toList();
 }
@@ -133,6 +136,9 @@ Future<RequestResult<void>> inviteUser(String id) async {
       },
       body: '"$id"',
     );
+    if (!response.isSuccess()) {
+      return RequestResponseError(response);
+    }
     return RequestResult.empty(response);
   } catch (error) {
     return RequestConnectionError(error as Exception);
