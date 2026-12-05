@@ -39,6 +39,9 @@ class _CreateListPageState extends State<CreateListPage> {
       requests = widget.requests;
       recipes = widget.recipes;
     });
+    for (ShortItem item in requests) {
+      updateItemQuantity(item.id, item.quantity);
+    }
   }
 
   void updateItemQuantity(String id, int delta) {
