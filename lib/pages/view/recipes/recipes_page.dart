@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/http/recipe/recipe_controller.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_recipe/create_recipe_args.dart';
 import 'package:grocery_flutter/components/recipe_list_card.dart';
+import 'package:grocery_flutter/pages/view/recipes/recipe_preview.dart';
 
 class RecipesPage extends ConsumerWidget {
   const RecipesPage({super.key});
@@ -24,7 +25,7 @@ class RecipesPage extends ConsumerWidget {
             ),
       ),
       body: switch (recipes) {
-        AsyncValue(:final value?) => RefreshIndicator(
+        AsyncData(:final value) => RefreshIndicator(
           onRefresh: () => ref.refresh(getAllRecipesProvider.future),
           child:
               value.isEmpty
@@ -37,12 +38,19 @@ class RecipesPage extends ConsumerWidget {
 
                     itemBuilder: (context, index) {
                       final item = value[index];
-                      return RecipeListCard(info: item, onTap: () => {});
+                      return RecipeListCard(
+                        info: item,
+                        onTap:
+                            () => showBottomSheet(
+                              context: context,
+                              builder: (ctx) => RecipePreviewMBS(item: item),
+                            ),
+                      );
                     },
                   ),
         ),
-        AsyncValue(error: != null) => Text('Error: ${recipes.error}'),
-        AsyncValue() => const Center(child: CircularProgressIndicator()),
+        AsyncError(:final error) => Text('Error: $error'),
+        AsyncLoading() => const Center(child: CircularProgressIndicator()),
       },
     );
   }

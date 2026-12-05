@@ -1,61 +1,67 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_flutter/models/recipe_display.dart';
-import 'package:grocery_flutter/models/short_item.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:grocery_flutter/http/recipe/recipe_controller.dart';
+import 'package:grocery_flutter/models/recipe_info.dart';
 
-WidgetBuilder recipePreview(RecipeDisplay item, List<ShortItem>? ingredients) =>
-    ((BuildContext context) => DraggableScrollableSheet(
-      maxChildSize: 0.6,
-      initialChildSize: 0.6,
-      expand: false,
-      builder:
-          (context, scrollController) => Padding(
-            padding: EdgeInsets.all(10),
-            child: Column(
-              children: [
-                Row(
-                  // fill full width of modal bottom sheet
-                  mainAxisSize: MainAxisSize.max,
-                  children: [SizedBox.shrink()],
-                ),
-                item.imageBytes != null
-                    ? ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      clipBehavior: Clip.hardEdge,
-                      child: Image.memory(width: 200, item.imageBytes!),
-                    )
-                    : const Text("No image was detected???"),
-                Text(
-                  item.info.name,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                Text(
-                  item.info.description,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-                ingredients == null
-                    ? Center(child: Text("Could not fetch ingredients"))
-                    : Expanded(
-                      child: ListView(
-                        children:
-                            ingredients
-                                .map(
-                                  (ingredient) => Row(
-                                    children:
-                                        [
-                                          SizedBox(
-                                            width: 60,
-                                            child: Text(
-                                              ingredient.quantity.toString(),
-                                            ),
-                                          ),
-                                          Text(ingredient.name),
-                                        ].toList(),
-                                  ),
-                                )
-                                .toList(),
-                      ),
-                    ),
-              ],
+class RecipePreviewMBS extends ConsumerWidget {
+  final RecipeInfo item;
+
+  const RecipePreviewMBS({super.key, required this.item});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final image = ref.watch(getPictureProvider(item.pictureName!));
+    final ingredients = ref.watch(getIngredientsProvider(item.id));
+
+    return Padding(
+      padding: EdgeInsets.all(10),
+      child: Column(
+        children: [
+          Text(item.name, style: Theme.of(context).textTheme.headlineSmall),
+          Text(item.description, style: Theme.of(context).textTheme.bodyLarge),
+          switch (image) {
+            AsyncData(:final value) when value.isEmpty => const Icon(
+              Icons.broken_image_rounded,
+              size: 200,
             ),
-          ),
-    ));
+            AsyncData(:final value) => ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              clipBehavior: Clip.hardEdge,
+              child: Image.memory(width: 200, value),
+            ),
+            AsyncLoading() => ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              clipBehavior: Clip.hardEdge,
+              child: const CircularProgressIndicator(),
+            ),
+            AsyncError(:final error) => ErrorWidget(error),
+          },
+          switch (ingredients) {
+            AsyncData(:final value) => Expanded(
+              child: ListView(
+                children:
+                    value
+                        .map(
+                          (ingredient) => Row(
+                            children:
+                                [
+                                  SizedBox(
+                                    width: 60,
+                                    child: Text(ingredient.quantity.toString()),
+                                  ),
+                                  Text(ingredient.name),
+                                ].toList(),
+                          ),
+                        )
+                        .toList(),
+              ),
+            ),
+            AsyncError(:final error) => ErrorWidget(error),
+            AsyncLoading() => const Center(child: CircularProgressIndicator()),
+          },
+          Text(item.steps, style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+}
