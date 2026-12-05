@@ -91,6 +91,7 @@ class _RequestItemPageState extends ConsumerState<RequestItemPage> {
             children: [
               Expanded(
                 child: TextField(
+                  autofocus: true,
                   decoration: InputDecoration(
                     icon: Icon(Icons.search),
                     hintText: "Search",

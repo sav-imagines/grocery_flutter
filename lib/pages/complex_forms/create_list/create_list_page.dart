@@ -87,7 +87,6 @@ class _CreateListPageState extends State<CreateListPage> {
         crossAxisAlignment: CrossAxisAlignment.end,
         spacing: 12,
         children: [
-          Text("Large text", style: Theme.of(context).textTheme.headlineMedium),
           FloatingActionButton(
             onPressed: () => widget.saveList(context, items),
             child: Icon(Icons.save),

@@ -26,43 +26,35 @@ class _LoginPageState extends State<LoginPage> {
     const storage = FlutterSecureStorage();
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(title: const Text('Login page')),
-      body: Padding(
-        padding: EdgeInsets.symmetric(vertical: 150, horizontal: 20),
-        child: Form(
+      appBar: AppBar(title: const Text('Login')),
+      body: Form(
+        child: Padding(
+          padding: const EdgeInsets.all(18.0),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            spacing: 12,
             children: [
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-                  child: TextFormField(
-                    keyboardType: TextInputType.emailAddress,
-                    controller: emailController,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: "Email",
-                    ),
-                    validator: (value) => isEmptyValidator(value),
-                  ),
+              TextFormField(
+                keyboardType: TextInputType.emailAddress,
+                controller: emailController,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Email",
                 ),
+                validator: (value) => isEmptyValidator(value),
               ),
 
-              Expanded(
-                child: Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-                    child: TextFormField(
-                      enableSuggestions: false,
-                      obscureText: true,
-                      controller: passwordController,
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                        labelText: "Password",
-                      ),
-                      validator: (value) => isEmptyValidator(value),
-                    ),
-                  ),
+              TextFormField(
+                enableSuggestions: false,
+                obscureText: true,
+                controller: passwordController,
+                keyboardType: TextInputType.visiblePassword,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Password",
                 ),
+                validator: (value) => isEmptyValidator(value),
               ),
 
               FilledButton(

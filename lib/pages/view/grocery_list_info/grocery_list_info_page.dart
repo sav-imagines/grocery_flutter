@@ -55,6 +55,7 @@ class GroceryListHistoryPage extends ConsumerWidget {
               var result = await deleteList(args.list.listId);
               if (result is RequestSuccess) {
                 if (context.mounted) {
+                  ref.invalidate(getAllListsProvider);
                   Navigator.of(context).pop();
                 }
               } else if (result is RequestError) {
