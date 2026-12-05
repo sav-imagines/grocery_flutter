@@ -1,6 +1,6 @@
-// import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
+import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/models/grocery_list_display.dart';
 
 class GroceryListCard extends StatelessWidget {
@@ -8,20 +8,6 @@ class GroceryListCard extends StatelessWidget {
   final void Function()? onTap;
 
   const GroceryListCard({super.key, required this.info, required this.onTap});
-
-  static String getDescription(Duration timeDelta) {
-    if (timeDelta.inDays > 365) {
-      return '${(timeDelta.inDays / 365).floor()} year${(timeDelta.inDays / 365).floor() > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inDays > 0) {
-      return '${timeDelta.inDays} day${timeDelta.inDays > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inHours > 0) {
-      return '${timeDelta.inHours} hour${timeDelta.inHours > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inMinutes > 0) {
-      return '${timeDelta.inMinutes} minute${timeDelta.inMinutes > 1 ? "s" : ""} ago';
-    } else {
-      return '${timeDelta.inSeconds} second${timeDelta.inSeconds > 1 ? "s" : ""} ago';
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +44,7 @@ class GroceryListCard extends StatelessWidget {
               ),
             ),
             SizedBox.square(dimension: 12),
-            Text(getDescription(DateTime.now().difference(info.createdTime))),
+            Text(DateTime.now().difference(info.createdTime).description),
           ],
         ),
       ),

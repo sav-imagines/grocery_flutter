@@ -47,36 +47,3 @@ final class GetRequestedItemsProvider
 }
 
 String _$getRequestedItemsHash() => r'007f2a755b640c484c28f8908a40fe315313c901';
-
-@ProviderFor(deleteAllRequests)
-const deleteAllRequestsProvider = DeleteAllRequestsProvider._();
-
-final class DeleteAllRequestsProvider
-    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
-    with $FutureModifier<bool>, $FutureProvider<bool> {
-  const DeleteAllRequestsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'deleteAllRequestsProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$deleteAllRequestsHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<bool> create(Ref ref) {
-    return deleteAllRequests(ref);
-  }
-}
-
-String _$deleteAllRequestsHash() => r'9bb0c05e39f41f8d2220003fb376d781ebd5e148';

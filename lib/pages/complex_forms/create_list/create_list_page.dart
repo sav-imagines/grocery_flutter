@@ -5,7 +5,6 @@ import 'package:grocery_flutter/components/show_error.dart';
 import 'package:grocery_flutter/helpers/clamp.dart';
 import 'package:grocery_flutter/models/category_model.dart';
 import 'package:grocery_flutter/models/full_recipe_model.dart';
-import 'package:grocery_flutter/models/recipe_info.dart';
 import 'package:grocery_flutter/models/short_item.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_list/create_list_args.dart';
 
@@ -13,12 +12,14 @@ class CreateListPage extends StatefulWidget {
   final List<CategoryModel> categories;
   final List<ShortItem> requests;
   final List<FullRecipeModel> recipes;
+  final void Function(BuildContext context, List<CategoryModel> items) saveList;
 
   const CreateListPage({
     super.key,
     required this.categories,
     required this.requests,
     required this.recipes,
+    required this.saveList,
   });
 
   @override
@@ -40,27 +41,10 @@ class _CreateListPageState extends State<CreateListPage> {
     });
   }
 
-  // void saveList() async {
-  //   var result = await GroceryListController(jwt!).createList(items!);
-  //   if (!mounted) return;
-  //   if (result is RequestSuccess) {
-  //     // delete all requests, since we've made a list
-  //     final requestsResult = await RequestController(jwt!).deleteAllRequests();
-  //     if (!mounted) return;
-  //     if (requestsResult is RequestSuccess) {
-  //       Navigator.of(context).pop();
-  //     } else if (requestsResult is RequestError) {
-  //       showError(context, requestsResult);
-  //     }
-  //   } else if (result is RequestError) {
-  //     showError(context, result);
-  //   }
-  // }
-
   void updateItemQuantity(String id, int delta) {
     ShortItem? foundItem = null;
 
-    for (CategoryModel cat in items ?? List.empty()) {
+    for (CategoryModel cat in items) {
       for (ShortItem item in cat.items) {
         if (item.id == id) {
           foundItem = item;
@@ -83,45 +67,29 @@ class _CreateListPageState extends State<CreateListPage> {
       );
   }
 
-  // Future<void> getRequests() async {
-  //   final result = await requestController.getRequestedItems();
-  //   if (!mounted) return;
-  //   if (result is RequestSuccess<List<ShortItem>>) {
-  //     setState(() => requests = result.result);
-  //   } else if (result is RequestError<List<ShortItem>>) {
-  //     showError(context, result as RequestError);
-  //   }
-  // }
-
-  // Future<void> load() async {
-  //   // these should run concurrently to avoid several round trips of lag
-  //   await Future.wait([getItems(), getRequests()]);
-  //   for (ShortItem item in requests) updateItemQuantity(item.id, item.quantity);
-  // }
-
   void updateRecipeQuantity(int recipeIdx, int delta) {
     final recipe = recipes[recipeIdx];
     if (mounted)
       setState(() {
         recipe.quantity = clamp(recipe.quantity + delta, 0, 99);
       });
-    for (ShortItem item in recipe.items ?? List.empty()) {
+    for (ShortItem item in recipe.items ?? []) {
       updateItemQuantity(item.id, delta);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments as CreateListArgs?;
+    // final args = ModalRoute.of(context)!.settings.arguments as CreateListArgs?;
     return Scaffold(
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.end,
         spacing: 12,
         children: [
+          Text("Large text", style: Theme.of(context).textTheme.headlineMedium),
           FloatingActionButton(
-            // onPressed: () => saveList(),
-            onPressed: null,
+            onPressed: () => widget.saveList(context, items),
             child: Icon(Icons.save),
           ),
           FloatingActionButton.extended(
@@ -129,7 +97,7 @@ class _CreateListPageState extends State<CreateListPage> {
             onPressed: () {
               Navigator.of(context).pushNamed(
                 '/create-category',
-                arguments: CreateListArgs(items ?? [], []),
+                arguments: CreateListArgs(items, []),
               );
             },
             icon: const Icon(Icons.add),
@@ -145,7 +113,7 @@ class _CreateListPageState extends State<CreateListPage> {
             onDecrement: (id) => updateRecipeQuantity(id, -1),
             onIncrement: (id) => updateRecipeQuantity(id, 1),
           ),
-          for (CategoryModel category in items ?? List.empty())
+          for (CategoryModel category in items)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

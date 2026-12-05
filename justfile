@@ -16,4 +16,7 @@ start-emulator:
   emulator -avd psp &> /dev/null &
 
 gen:
+  dart run build_runner run
+
+gen-watch:
   dart run build_runner watch

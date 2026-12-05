@@ -8,6 +8,9 @@ sealed class RequestResult<T> {
     else
       return RequestResponseError(response);
   }
+
+  bool get isSuccess =>
+      throw Exception("Should not call isSuccess on raw RequestResult.");
 }
 
 class RequestSuccess<T> implements RequestResult<T> {
@@ -18,6 +21,9 @@ class RequestSuccess<T> implements RequestResult<T> {
   String toString() {
     return result.toString();
   }
+
+  @override
+  bool get isSuccess => true;
 }
 
 class RequestError<T> implements RequestResult<T> {
@@ -29,6 +35,9 @@ class RequestError<T> implements RequestResult<T> {
   String toString() {
     return error == '' ? title() : error;
   }
+
+  @override
+  bool get isSuccess => false;
 }
 
 // the request completed but the server was unhappy
@@ -44,6 +53,9 @@ class RequestResponseError<T> extends RequestError<T> {
   @override
   String toString() =>
       'HTTP Error ${response.statusCode} ${response.reasonPhrase} occurred.\nReason: ${response.body}';
+
+  @override
+  bool get isSuccess => false;
 }
 
 // the server was not reached
@@ -52,4 +64,7 @@ class RequestConnectionError<T> extends RequestError<T> {
 
   @override
   String title() => 'Connection Error';
+
+  @override
+  bool get isSuccess => false;
 }

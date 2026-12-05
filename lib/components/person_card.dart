@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/http/social/user_info.dart';
 
 class PersonCard extends StatelessWidget {
@@ -11,17 +12,6 @@ class PersonCard extends StatelessWidget {
     required this.onTap,
     this.isOwner = false,
   });
-  static String getDescription(Duration timeDelta) {
-    if (timeDelta.inDays > 1) {
-      return '${timeDelta.inDays - 1} days ago';
-    } else if (timeDelta.inHours > 1) {
-      return '${timeDelta.inHours} hours ago';
-    } else if (timeDelta.inMinutes > 1) {
-      return '${timeDelta.inMinutes} minutes ago';
-    } else {
-      return '${timeDelta.inSeconds} seconds ago';
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +47,7 @@ class PersonCard extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomRight,
                   child: Text(
-                    'Joined ${getDescription(DateTime.now().difference(userInfo.joinedAt))}',
+                    'Joined ${DateTime.now().difference(userInfo.joinedAt).description}',
                   ),
                 ),
               ],

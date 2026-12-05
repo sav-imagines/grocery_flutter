@@ -1,15 +1,53 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/http/grocery-list/grocery_list_controller.dart';
 import 'package:grocery_flutter/pages/view/grocery_list_info/grocery_list_info_args.dart';
 import 'package:grocery_flutter/components/grocery_list_card.dart';
 
-class ViewGroceryListsPage extends ConsumerWidget {
+class ViewGroceryListsPage extends ConsumerStatefulWidget {
   const ViewGroceryListsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ViewGroceryListsPageState();
+}
+
+class _ViewGroceryListsPageState extends ConsumerState<ConsumerStatefulWidget> {
+  bool updateScheduled = false;
+  Timer? nextUpdateFuture;
+
+  @override
+  void dispose() {
+    super.dispose();
+    // dispose of timer update future
+    nextUpdateFuture?.cancel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final lists = ref.watch(getAllListsProvider);
+    if (!updateScheduled && lists.asData != null) {
+      final list = lists.asData!.value.map(
+        (x) => (DateTime.now().difference(x.createdTime).nextUpdate),
+      );
+      if (list.isNotEmpty) {
+        Duration nextUpdate = list.first.nextUpdate;
+        for (Duration item in list) {
+          if (item < nextUpdate) nextUpdate = item;
+        }
+        print("Updating ${(-nextUpdate).description}");
+        setState(() {
+          if (!context.mounted) return;
+          updateScheduled = true;
+        });
+        nextUpdateFuture = Timer(nextUpdate, () {
+          setState(() => updateScheduled = false);
+        });
+      }
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('Grocery lists')),
       body: switch (lists) {

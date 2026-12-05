@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:grocery_flutter/helpers/response_success.dart';
 import 'package:grocery_flutter/http/auth/auth_controller.dart';
 import 'package:grocery_flutter/http/requests/request_item_model.dart';
+import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/models/short_item.dart';
 import 'package:grocery_flutter/state/global_state.dart';
 import 'package:http/http.dart' as http;
@@ -53,12 +54,11 @@ Future<bool> updateItems(List<ShortItem> items) async {
   return true;
 }
 
-@Riverpod(keepAlive: true)
-Future<bool> deleteAllRequests(Ref ref) async {
+Future<RequestResult<void>> deleteAllRequests() async {
   final url = Uri.parse("$baseUrl/api/requests/reset");
   final response = await http.delete(url, headers: usualHeaders);
   if (!response.isSuccess()) {
-    throw Exception("Response unsuccessful");
+    return RequestResponseError<void>(response);
   }
-  return true;
+  return RequestSuccess(null);
 }
