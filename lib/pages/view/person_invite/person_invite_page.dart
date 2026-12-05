@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/http/social/social_controller.dart';
 import 'package:grocery_flutter/http/social/user_info.dart';
@@ -17,17 +18,17 @@ class PersonInvitePage extends ConsumerStatefulWidget {
 class _PersonInvitePageState extends ConsumerState<PersonInvitePage> {
   bool wasInvited = false;
 
-  static String getDescription(Duration timeDelta) {
-    if (timeDelta.inDays > 365) {
-      return '${(timeDelta.inDays / 365).floor()} year${(timeDelta.inDays / 365).floor() > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inDays > 0) {
-      return '${timeDelta.inDays} day${timeDelta.inDays > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inHours > 0) {
-      return '${timeDelta.inHours} hour${timeDelta.inHours > 1 ? "s" : ""} ago';
-    } else if (timeDelta.inMinutes > 0) {
-      return '${timeDelta.inMinutes} minute${timeDelta.inMinutes > 1 ? "s" : ""} ago';
-    } else {
-      return '${timeDelta.inSeconds} second${timeDelta.inSeconds > 1 ? "s" : ""} ago';
+  void invitePerson(BuildContext context, UserInfo person) async {
+    var result = await inviteUser(person.id);
+    if (!context.mounted) return;
+    if (result is RequestSuccess) {
+      ref.invalidate(isInvitedProvider(person.id));
+      ref.invalidate(getSentInvitesProvider);
+      ref.invalidate(getUsersByNameProvider);
+      Navigator.of(context).pop();
+      Navigator.of(context).pop();
+    } else if (result is RequestError) {
+      Fluttertoast.showToast(msg: result.error);
     }
   }
 
@@ -58,7 +59,7 @@ class _PersonInvitePageState extends ConsumerState<PersonInvitePage> {
                   Align(
                     alignment: Alignment.bottomRight,
                     child: Text(
-                      'Joined ${getDescription(DateTime.now().difference(person.joinedAt))}',
+                      'Joined ${DateTime.now().difference(person.joinedAt).description}',
                     ),
                   ),
                 ],
@@ -77,16 +78,7 @@ class _PersonInvitePageState extends ConsumerState<PersonInvitePage> {
                 child: const Text("Person was invited"),
               ),
               AsyncData() => FilledButton(
-                onPressed: () async {
-                  var result = await inviteUser(person.id);
-                  if (result is RequestSuccess) {
-                    setState(() {
-                      wasInvited = true;
-                    });
-                  } else if (result is RequestError) {
-                    Fluttertoast.showToast(msg: result.error);
-                  }
-                },
+                onPressed: () async => invitePerson(context, person),
                 child: const Text("Invite"),
               ),
               AsyncError(:final error) => ErrorWidget(error),

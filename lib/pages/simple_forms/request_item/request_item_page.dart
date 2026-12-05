@@ -55,14 +55,7 @@ class _RequestItemPageState extends ConsumerState<RequestItemPage> {
                   var item = value[index];
 
                   return GestureDetector(
-                    onTap: () {
-                      if (context.mounted) {
-                        print("Selected item: ${item.name}");
-                        setState(() {
-                          selectedItem = item;
-                        });
-                      }
-                    },
+                    onTap: () => submitRequestItem(context, item.toShortItem()),
                     child: Card(
                       child: Padding(
                         padding: const EdgeInsets.all(12.0),
@@ -107,14 +100,6 @@ class _RequestItemPageState extends ConsumerState<RequestItemPage> {
               ),
               IconButton(onPressed: null, icon: Icon(Icons.add)),
             ],
-          ),
-          FilledButton(
-            onPressed:
-                selectedItem == null
-                    ? null
-                    : () =>
-                        submitRequestItem(context, selectedItem!.toShortItem()),
-            child: Text('Request'),
           ),
         ],
       ),

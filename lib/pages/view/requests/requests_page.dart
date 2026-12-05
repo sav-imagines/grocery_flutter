@@ -108,14 +108,9 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
             padding: EdgeInsets.all(5),
             child:
                 value.isEmpty
-                    ? ListView(
-                      children: [
-                        Center(child: Text("No items have been requested")),
-                      ],
-                    )
-                    : ListView.separated(
-                      separatorBuilder:
-                          (context, i) => SizedBox.square(dimension: 5),
+                    ? const Center(child: Text("No items have been requested"))
+                    : ListView.builder(
+                      shrinkWrap: true,
                       itemCount: value.length,
                       itemBuilder: (context, index) {
                         var item = value[index];

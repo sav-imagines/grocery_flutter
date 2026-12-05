@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/http/social/social_controller.dart';
 import 'package:grocery_flutter/http/social/user_info.dart';
 import 'package:grocery_flutter/pages/view/person_invite/person_invite_args.dart';
@@ -18,71 +19,55 @@ class _CreateInvitePageState extends ConsumerState<CreateInvitePage> {
   final searchController = TextEditingController();
   String query = "";
 
-  // searchUsers(String item) async {
-  //   var users = await getUsersByName(item);
-  //   if (!mounted) return;
-  //   if (users is RequestError) {
-  //     showError(context, users as RequestError);
-  //   } else if (mounted) {
-  //     setState(() {
-  //       foundUsers = (users as RequestSuccess<List<UserInfo>>).result;
-  //     });
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     final foundUsers = ref.watch(getUsersByNameProvider(query));
 
     return Scaffold(
-      appBar: AppBar(title: Text('Invite user')),
-      body: switch (foundUsers) {
-        AsyncData(:final value) when value.isEmpty => const Center(
-          child: Text("No users were found with that query."),
-        ),
-        AsyncData(:final value) => Column(
-          children: [
-            Expanded(
-              child: ListView(
-                children: [
-                  Column(
-                    spacing: 10,
-                    children:
-                        value.map((e) {
-                          return PersonCard(
-                            userInfo: e,
-                            onTap: () {
-                              Navigator.of(context).pushNamed(
-                                '/invite-person',
-                                arguments: PersonInviteArgs(person: e),
-                              );
-                            },
-                          );
-                        }).toList(),
-                  ),
-                ],
+      appBar: AppBar(title: const Text('Invite user')),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          switch (foundUsers) {
+            AsyncData(:final value) when value.isEmpty => const Center(
+              child: Text("No users were found with that query."),
+            ),
+            AsyncData(:final value) => Expanded(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: value.length,
+                itemBuilder:
+                    (ctx, i) => GestureDetector(
+                      onTap:
+                          () => Navigator.of(context).pushNamed(
+                            '/invite-person',
+                            arguments: PersonInviteArgs(person: value[i]),
+                          ),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(value[i].name),
+                        ),
+                      ),
+                    ),
               ),
             ),
-            TextField(
-              autofocus: true,
-              decoration: InputDecoration(
-                label: Text('Search'),
-                hintText: 'username',
-                prefixIcon: Icon(Icons.search),
-              ),
-              controller: searchController,
-              onSubmitted: (value) => setState(() => query = value),
-              onEditingComplete:
-                  () => setState(() {
-                    query = searchController.text;
-                  }),
-              canRequestFocus: true,
+            AsyncError(:final error) => ErrorWidget(error),
+            AsyncLoading() => const Center(child: CircularProgressIndicator()),
+          },
+          TextField(
+            autofocus: true,
+            decoration: InputDecoration(
+              label: const Text('Search'),
+              hintText: 'username',
+              prefixIcon: Icon(Icons.search),
             ),
-          ],
-        ),
-        AsyncError(:final error) => ErrorWidget(error),
-        AsyncLoading() => const Center(child: CircularProgressIndicator()),
-      },
+            controller: searchController,
+            onChanged: (value) => setState(() => query = value),
+            canRequestFocus: true,
+          ),
+        ],
+      ),
     );
   }
 }

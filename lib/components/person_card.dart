@@ -47,7 +47,7 @@ class PersonCard extends StatelessWidget {
 
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.end,
+              // mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
                   userInfo.name,
