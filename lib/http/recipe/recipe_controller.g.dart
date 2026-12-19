@@ -10,7 +10,7 @@ part of 'recipe_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getAllRecipes)
-const getAllRecipesProvider = GetAllRecipesProvider._();
+final getAllRecipesProvider = GetAllRecipesProvider._();
 
 final class GetAllRecipesProvider
     extends
@@ -20,7 +20,7 @@ final class GetAllRecipesProvider
           FutureOr<List<RecipeInfo>>
         >
     with $FutureModifier<List<RecipeInfo>>, $FutureProvider<List<RecipeInfo>> {
-  const GetAllRecipesProvider._()
+  GetAllRecipesProvider._()
     : super(
         from: null,
         argument: null,
@@ -49,7 +49,7 @@ final class GetAllRecipesProvider
 String _$getAllRecipesHash() => r'f85039ba25101abcad20c7bf6e3c5defe96a27dd';
 
 @ProviderFor(getPicture)
-const getPictureProvider = GetPictureFamily._();
+final getPictureProvider = GetPictureFamily._();
 
 final class GetPictureProvider
     extends
@@ -59,7 +59,7 @@ final class GetPictureProvider
           FutureOr<Uint8List>
         >
     with $FutureModifier<Uint8List>, $FutureProvider<Uint8List> {
-  const GetPictureProvider._({
+  GetPictureProvider._({
     required GetPictureFamily super.from,
     required String super.argument,
   }) : super(
@@ -106,7 +106,7 @@ String _$getPictureHash() => r'f8cf945985f31f6db31cac691eea821a0288606f';
 
 final class GetPictureFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Uint8List>, String> {
-  const GetPictureFamily._()
+  GetPictureFamily._()
     : super(
         retry: null,
         name: r'getPictureProvider',
@@ -123,7 +123,7 @@ final class GetPictureFamily extends $Family
 }
 
 @ProviderFor(getIngredients)
-const getIngredientsProvider = GetIngredientsFamily._();
+final getIngredientsProvider = GetIngredientsFamily._();
 
 final class GetIngredientsProvider
     extends
@@ -133,7 +133,7 @@ final class GetIngredientsProvider
           FutureOr<List<ShortItem>>
         >
     with $FutureModifier<List<ShortItem>>, $FutureProvider<List<ShortItem>> {
-  const GetIngredientsProvider._({
+  GetIngredientsProvider._({
     required GetIngredientsFamily super.from,
     required String super.argument,
   }) : super(
@@ -181,7 +181,7 @@ String _$getIngredientsHash() => r'1cfd58db269f8efd6256e2d2b6114c805ee85ce2';
 
 final class GetIngredientsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<ShortItem>>, String> {
-  const GetIngredientsFamily._()
+  GetIngredientsFamily._()
     : super(
         retry: null,
         name: r'getIngredientsProvider',
@@ -198,7 +198,7 @@ final class GetIngredientsFamily extends $Family
 }
 
 @ProviderFor(getFullRecipeModels)
-const getFullRecipeModelsProvider = GetFullRecipeModelsProvider._();
+final getFullRecipeModelsProvider = GetFullRecipeModelsProvider._();
 
 final class GetFullRecipeModelsProvider
     extends
@@ -210,7 +210,7 @@ final class GetFullRecipeModelsProvider
     with
         $FutureModifier<List<FullRecipeModel>>,
         $FutureProvider<List<FullRecipeModel>> {
-  const GetFullRecipeModelsProvider._()
+  GetFullRecipeModelsProvider._()
     : super(
         from: null,
         argument: null,

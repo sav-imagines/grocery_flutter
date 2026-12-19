@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grocery_flutter/http/social/invite.dart';
 
 class InviteCard extends StatelessWidget {

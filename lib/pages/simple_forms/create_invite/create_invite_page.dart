@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/http/social/social_controller.dart';
 import 'package:grocery_flutter/http/social/user_info.dart';
 import 'package:grocery_flutter/pages/view/person_invite/person_invite_args.dart';
-import 'package:grocery_flutter/components/person_card.dart';
 
 class CreateInvitePage extends ConsumerStatefulWidget {
   const CreateInvitePage({super.key});

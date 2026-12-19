@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grocery_flutter/pages/view/grocery_lists/grocery_lists_page.dart';
 import 'package:grocery_flutter/pages/view/recipes/recipes_page.dart';
 import 'package:grocery_flutter/pages/view/requests/requests_page.dart';

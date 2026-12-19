@@ -10,7 +10,7 @@ part of 'social_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getOwnGroup)
-const getOwnGroupProvider = GetOwnGroupProvider._();
+final getOwnGroupProvider = GetOwnGroupProvider._();
 
 final class GetOwnGroupProvider
     extends
@@ -20,7 +20,7 @@ final class GetOwnGroupProvider
           FutureOr<GroupInfo>
         >
     with $FutureModifier<GroupInfo>, $FutureProvider<GroupInfo> {
-  const GetOwnGroupProvider._()
+  GetOwnGroupProvider._()
     : super(
         from: null,
         argument: null,
@@ -48,13 +48,13 @@ final class GetOwnGroupProvider
 String _$getOwnGroupHash() => r'b95ffc8441fcb2e25cc6655af8f34379fab587fa';
 
 @ProviderFor(getMyInfo)
-const getMyInfoProvider = GetMyInfoProvider._();
+final getMyInfoProvider = GetMyInfoProvider._();
 
 final class GetMyInfoProvider
     extends
         $FunctionalProvider<AsyncValue<UserInfo>, UserInfo, FutureOr<UserInfo>>
     with $FutureModifier<UserInfo>, $FutureProvider<UserInfo> {
-  const GetMyInfoProvider._()
+  GetMyInfoProvider._()
     : super(
         from: null,
         argument: null,
@@ -82,7 +82,7 @@ final class GetMyInfoProvider
 String _$getMyInfoHash() => r'9ea2d7d915d8b7f27ed295a8db25aecbf684048a';
 
 @ProviderFor(getUsersByName)
-const getUsersByNameProvider = GetUsersByNameFamily._();
+final getUsersByNameProvider = GetUsersByNameFamily._();
 
 final class GetUsersByNameProvider
     extends
@@ -92,7 +92,7 @@ final class GetUsersByNameProvider
           FutureOr<List<UserInfo>>
         >
     with $FutureModifier<List<UserInfo>>, $FutureProvider<List<UserInfo>> {
-  const GetUsersByNameProvider._({
+  GetUsersByNameProvider._({
     required GetUsersByNameFamily super.from,
     required String super.argument,
   }) : super(
@@ -136,11 +136,11 @@ final class GetUsersByNameProvider
   }
 }
 
-String _$getUsersByNameHash() => r'2f2a4289e0b8775497a630d4f462a3202777e11d';
+String _$getUsersByNameHash() => r'b36ada8213c24ac4e4582a31a7a8ae7a52002e1d';
 
 final class GetUsersByNameFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<UserInfo>>, String> {
-  const GetUsersByNameFamily._()
+  GetUsersByNameFamily._()
     : super(
         retry: null,
         name: r'getUsersByNameProvider',
@@ -157,7 +157,7 @@ final class GetUsersByNameFamily extends $Family
 }
 
 @ProviderFor(getMyInvites)
-const getMyInvitesProvider = GetMyInvitesProvider._();
+final getMyInvitesProvider = GetMyInvitesProvider._();
 
 final class GetMyInvitesProvider
     extends
@@ -167,7 +167,7 @@ final class GetMyInvitesProvider
           FutureOr<List<Invite>>
         >
     with $FutureModifier<List<Invite>>, $FutureProvider<List<Invite>> {
-  const GetMyInvitesProvider._()
+  GetMyInvitesProvider._()
     : super(
         from: null,
         argument: null,
@@ -196,7 +196,7 @@ final class GetMyInvitesProvider
 String _$getMyInvitesHash() => r'26a96bff40d8345fca05e048a8f4eb70cc40fbe9';
 
 @ProviderFor(getSentInvites)
-const getSentInvitesProvider = GetSentInvitesProvider._();
+final getSentInvitesProvider = GetSentInvitesProvider._();
 
 final class GetSentInvitesProvider
     extends
@@ -206,7 +206,7 @@ final class GetSentInvitesProvider
           FutureOr<List<Invite>>
         >
     with $FutureModifier<List<Invite>>, $FutureProvider<List<Invite>> {
-  const GetSentInvitesProvider._()
+  GetSentInvitesProvider._()
     : super(
         from: null,
         argument: null,
@@ -235,12 +235,12 @@ final class GetSentInvitesProvider
 String _$getSentInvitesHash() => r'3c698c0309e0c4c51dfbc1ce4be045c4f4f15fab';
 
 @ProviderFor(isInvited)
-const isInvitedProvider = IsInvitedFamily._();
+final isInvitedProvider = IsInvitedFamily._();
 
 final class IsInvitedProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const IsInvitedProvider._({
+  IsInvitedProvider._({
     required IsInvitedFamily super.from,
     required String super.argument,
   }) : super(
@@ -287,7 +287,7 @@ String _$isInvitedHash() => r'c4540d6042c3bece8445a5d5df4477feff294d68';
 
 final class IsInvitedFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, String> {
-  const IsInvitedFamily._()
+  IsInvitedFamily._()
     : super(
         retry: null,
         name: r'isInvitedProvider',
