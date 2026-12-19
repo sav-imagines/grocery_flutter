@@ -1,46 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/components/category_select_card.dart';
 import 'package:grocery_flutter/components/recipe_select_card.dart';
 import 'package:grocery_flutter/components/show_error.dart';
 import 'package:grocery_flutter/helpers/clamp.dart';
+import 'package:grocery_flutter/http/grocery-list/grocery_list_controller.dart';
+import 'package:grocery_flutter/http/recipe/recipe_controller.dart';
+import 'package:grocery_flutter/http/requests/request_controller.dart';
+import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/models/category_model.dart';
 import 'package:grocery_flutter/models/full_recipe_model.dart';
 import 'package:grocery_flutter/models/short_item.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_list/create_list_args.dart';
 
-class CreateListPage extends StatefulWidget {
-  final List<CategoryModel> categories;
-  final List<ShortItem> requests;
-  final List<FullRecipeModel> recipes;
-  final void Function(BuildContext context, List<CategoryModel> items) saveList;
-
-  const CreateListPage({
-    super.key,
-    required this.categories,
-    required this.requests,
-    required this.recipes,
-    required this.saveList,
-  });
+class CreateListPage extends ConsumerStatefulWidget {
+  const CreateListPage({super.key});
 
   @override
-  State<StatefulWidget> createState() => _CreateListPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() => _CreateListPageState();
 }
 
-class _CreateListPageState extends State<CreateListPage> {
+class _CreateListPageState extends ConsumerState<CreateListPage> {
+  bool initFinished = false;
   late List<CategoryModel> items;
   late List<ShortItem> requests;
   late List<FullRecipeModel> recipes;
 
-  @override
-  void initState() {
-    super.initState();
-    setState(() {
-      items = widget.categories;
-      requests = widget.requests;
-      recipes = widget.recipes;
-    });
-    for (ShortItem item in requests) {
-      updateItemQuantity(item.id, item.quantity);
+  void saveList(BuildContext context, WidgetRef ref) async {
+    var result = await createList(items);
+    if (!context.mounted) return;
+    if (result.isSuccess) {
+      // delete all requests, since we've made a list
+      final requestsResult = await deleteAllRequests();
+      if (!context.mounted) return;
+      if (requestsResult.isSuccess) {
+        ref.invalidate(getAllListsProvider);
+        ref.invalidate(getRequestedItemsProvider);
+        ref.invalidate(getFullRecipeModelsProvider);
+        Navigator.of(context).pop();
+      } else {
+        showError(context, requestsResult as RequestError);
+      }
+    } else if (result is RequestError) {
+      showError(context, result);
     }
   }
 
@@ -83,7 +85,19 @@ class _CreateListPageState extends State<CreateListPage> {
 
   @override
   Widget build(BuildContext context) {
-    // final args = ModalRoute.of(context)!.settings.arguments as CreateListArgs?;
+    final args = ModalRoute.of(context)!.settings.arguments as CreateListArgs;
+    if (!initFinished) {
+      items = args.items;
+      recipes = args.recipes;
+      requests = args.requests;
+
+      for (ShortItem item in requests) {
+        updateItemQuantity(item.id, item.quantity);
+      }
+      setState(() {
+        initFinished = true;
+      });
+    }
     return Scaffold(
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -91,7 +105,7 @@ class _CreateListPageState extends State<CreateListPage> {
         spacing: 12,
         children: [
           FloatingActionButton(
-            onPressed: () => widget.saveList(context, items),
+            onPressed: () => saveList(context, ref),
             child: Icon(Icons.save),
           ),
           FloatingActionButton.extended(
@@ -99,7 +113,7 @@ class _CreateListPageState extends State<CreateListPage> {
             onPressed: () {
               Navigator.of(context).pushNamed(
                 '/create-category',
-                arguments: CreateListArgs(items, []),
+                arguments: CreateListArgs(items, requests, recipes),
               );
             },
             icon: const Icon(Icons.add),

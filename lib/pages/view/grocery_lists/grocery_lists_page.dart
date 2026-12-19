@@ -95,7 +95,7 @@ class _ViewGroceryListsPageState extends ConsumerState<ConsumerStatefulWidget> {
       floatingActionButton: FloatingActionButton(
         child: Icon(Icons.add),
         onPressed: () {
-          Navigator.of(context).pushNamed('/create-list');
+          Navigator.of(context).pushNamed('/create-list-redirect');
         },
       ),
     );
