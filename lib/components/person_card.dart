@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/http/social/user_info.dart';
 

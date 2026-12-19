@@ -10,7 +10,7 @@ part of 'request_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getRequestedItems)
-const getRequestedItemsProvider = GetRequestedItemsProvider._();
+final getRequestedItemsProvider = GetRequestedItemsProvider._();
 
 final class GetRequestedItemsProvider
     extends
@@ -20,7 +20,7 @@ final class GetRequestedItemsProvider
           FutureOr<List<ShortItem>>
         >
     with $FutureModifier<List<ShortItem>>, $FutureProvider<List<ShortItem>> {
-  const GetRequestedItemsProvider._()
+  GetRequestedItemsProvider._()
     : super(
         from: null,
         argument: null,

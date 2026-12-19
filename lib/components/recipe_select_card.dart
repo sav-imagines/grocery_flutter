@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grocery_flutter/components/ingredient_card.dart';
 import 'package:grocery_flutter/models/full_recipe_model.dart';
 import 'package:grocery_flutter/models/short_item.dart';

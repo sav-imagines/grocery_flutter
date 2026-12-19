@@ -10,7 +10,7 @@ part of 'item_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getItemsInGroup)
-const getItemsInGroupProvider = GetItemsInGroupProvider._();
+final getItemsInGroupProvider = GetItemsInGroupProvider._();
 
 final class GetItemsInGroupProvider
     extends
@@ -22,7 +22,7 @@ final class GetItemsInGroupProvider
     with
         $FutureModifier<List<CategoryModel>>,
         $FutureProvider<List<CategoryModel>> {
-  const GetItemsInGroupProvider._()
+  GetItemsInGroupProvider._()
     : super(
         from: null,
         argument: null,
@@ -51,7 +51,7 @@ final class GetItemsInGroupProvider
 String _$getItemsInGroupHash() => r'4e7ca576492e2696e23d6f0fd8c62ec815e8b599';
 
 @ProviderFor(searchItems)
-const searchItemsProvider = SearchItemsFamily._();
+final searchItemsProvider = SearchItemsFamily._();
 
 final class SearchItemsProvider
     extends
@@ -63,7 +63,7 @@ final class SearchItemsProvider
     with
         $FutureModifier<List<GroceryListItemDisplay>>,
         $FutureProvider<List<GroceryListItemDisplay>> {
-  const SearchItemsProvider._({
+  SearchItemsProvider._({
     required SearchItemsFamily super.from,
     required String super.argument,
   }) : super(
@@ -115,7 +115,7 @@ final class SearchItemsFamily extends $Family
           FutureOr<List<GroceryListItemDisplay>>,
           String
         > {
-  const SearchItemsFamily._()
+  SearchItemsFamily._()
     : super(
         retry: null,
         name: r'searchItemsProvider',

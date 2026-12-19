@@ -10,7 +10,7 @@ part of 'grocery_list_controller.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getAllLists)
-const getAllListsProvider = GetAllListsProvider._();
+final getAllListsProvider = GetAllListsProvider._();
 
 final class GetAllListsProvider
     extends
@@ -22,7 +22,7 @@ final class GetAllListsProvider
     with
         $FutureModifier<List<GroceryListDisplay>>,
         $FutureProvider<List<GroceryListDisplay>> {
-  const GetAllListsProvider._()
+  GetAllListsProvider._()
     : super(
         from: null,
         argument: null,
@@ -51,7 +51,7 @@ final class GetAllListsProvider
 String _$getAllListsHash() => r'3009c34094ab5fb15c6a503c168539e50b3752d5';
 
 @ProviderFor(getListInfo)
-const getListInfoProvider = GetListInfoFamily._();
+final getListInfoProvider = GetListInfoFamily._();
 
 final class GetListInfoProvider
     extends
@@ -63,7 +63,7 @@ final class GetListInfoProvider
     with
         $FutureModifier<List<GroceryListItemDisplay>>,
         $FutureProvider<List<GroceryListItemDisplay>> {
-  const GetListInfoProvider._({
+  GetListInfoProvider._({
     required GetListInfoFamily super.from,
     required String super.argument,
   }) : super(
@@ -115,7 +115,7 @@ final class GetListInfoFamily extends $Family
           FutureOr<List<GroceryListItemDisplay>>,
           String
         > {
-  const GetListInfoFamily._()
+  GetListInfoFamily._()
     : super(
         retry: null,
         name: r'getListInfoProvider',

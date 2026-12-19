@@ -1,5 +1,5 @@
 import 'package:badges/badges.dart' as badges;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grocery_flutter/helpers/time_delta.dart';
 import 'package:grocery_flutter/models/grocery_list_display.dart';
 
