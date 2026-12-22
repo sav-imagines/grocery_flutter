@@ -4,7 +4,6 @@ import 'package:grocery_flutter/components/show_error.dart';
 import 'package:grocery_flutter/http/category/category_controller.dart';
 import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/pages/complex_forms/edit_category/edit_category_args.dart';
-import 'package:grocery_flutter/state/global_state.dart';
 
 class EditCategoryPage extends StatefulWidget {
   const EditCategoryPage({super.key});
@@ -21,9 +20,7 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
 
   void delete() async {
     assert(args != null);
-    final result = await CategoryController(
-      jwt!,
-    ).deleteCategory(args!.category.id);
+    final result = await deleteCategory(args!.category.id);
     if (!mounted) return;
     if (result is RequestSuccess) {
       args!.state.items.removeWhere((cat) => cat.id == args!.category.id);

@@ -1,4 +1,8 @@
+import 'package:grocery_flutter/http/category/category_controller.dart';
+import 'package:grocery_flutter/http/item/item_controller.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:grocery_flutter/components/edit_dialog.dart';
+import 'package:grocery_flutter/components/show_confirmation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/components/category_select_card.dart';
 import 'package:grocery_flutter/components/recipe_select_card.dart';
@@ -25,6 +29,8 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
   late List<CategoryModel> items;
   late List<ShortItem> requests;
   late List<FullRecipeModel> recipes;
+
+  Function() pop(BuildContext context) => () => Navigator.of(context).pop();
 
   void saveList(BuildContext context, WidgetRef ref) async {
     var result = await createList(items);
@@ -150,9 +156,47 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
                     }
                   },
                   onEditCategory:
-                      () => Navigator.of(context).pushNamed(
-                        '/edit-category',
-                        // arguments: EditCategoryArgs(currentState, category),
+                      () => editDialog(
+                        context,
+                        (String newName) async {
+                          if (newName != category.name && newName.isNotEmpty) {
+                            final result = await renameCategory(
+                              category.id,
+                              newName,
+                            );
+                            if (!context.mounted) return;
+                            if (!result.isSuccess) {
+                              showError(context, (result as RequestError));
+                              return;
+                            } else {
+                              ref.invalidate(getItemsInGroupProvider);
+                              ref.invalidate(getRequestedItemsProvider);
+                              ref.invalidate(getAllListsProvider);
+                              setState(() {
+                                category.name = newName;
+                              });
+                              Navigator.of(context).pop();
+                            }
+                          }
+                        },
+                        () => showConfirmation(
+                          context,
+                          () async {
+                            final result = await deleteCategory(category.id);
+                            if (!context.mounted) return;
+                            if (!result.isSuccess) {
+                              showError(context, (result as RequestError));
+                              return;
+                            }
+                            setState(() => items.remove(category));
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                          },
+                          pop(context),
+                          "Delete category '${category.name}' and all its items?",
+                        ),
+                        pop(context),
+                        "Category '${category.name}'",
                       ),
                 ),
               ],

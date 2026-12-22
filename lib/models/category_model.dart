@@ -2,7 +2,7 @@ import 'package:grocery_flutter/models/short_item.dart';
 
 class CategoryModel {
   final String id;
-  final String name;
+  String name;
   List<ShortItem> items;
 
   CategoryModel({required this.id, required this.name, required this.items});

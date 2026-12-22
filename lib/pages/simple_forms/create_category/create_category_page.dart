@@ -4,7 +4,6 @@ import 'package:grocery_flutter/http/category/category_controller.dart';
 import 'package:grocery_flutter/http/social/request_result.dart';
 import 'package:grocery_flutter/models/category_model.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_list/create_list_args.dart';
-import 'package:grocery_flutter/state/global_state.dart';
 
 class CreateCategoryPage extends StatefulWidget {
   const CreateCategoryPage({super.key});
@@ -16,18 +15,12 @@ class CreateCategoryPage extends StatefulWidget {
 class _CreateItemPageState extends State<CreateCategoryPage> {
   TextEditingController categoryNameController = TextEditingController();
 
-  final categoryController = CategoryController(jwt!);
-
-  isEmptyValidator(value) {
-    return value == null || value.isEmpty ? "Please enter a value" : null;
+  String? isEmptyValidator(String? value) {
+    return (value?.isEmpty ?? true) ? "Please enter a value" : null;
   }
 
-  void submitItem(
-    CategoryController controller,
-    String categoryName,
-    CreateListArgs? oldState,
-  ) async {
-    var result = await controller.createCategory(categoryName);
+  void submitItem(String categoryName, CreateListArgs? oldState) async {
+    var result = await createCategory(categoryName);
     if (mounted) {
       if (result is RequestSuccess<String>) {
         List<CategoryModel> models = oldState?.items ?? [];
@@ -76,11 +69,7 @@ class _CreateItemPageState extends State<CreateCategoryPage> {
             ),
             FilledButton(
               onPressed:
-                  () => submitItem(
-                    categoryController,
-                    categoryNameController.text,
-                    oldState,
-                  ),
+                  () => submitItem(categoryNameController.text, oldState),
               child: Text('Create'),
             ),
           ],

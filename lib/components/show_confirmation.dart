@@ -7,16 +7,17 @@ void showConfirmation(
   String title, {
   String acceptText = "Accept",
   String cancelText = "Cancel",
+  String? query = null,
 }) {
   if (!context.mounted) return;
   showDialog(
     context: context,
     builder:
         (BuildContext ctx) => AlertDialog(
-          content: Text(title, style: Theme.of(context).textTheme.titleLarge),
+          content: Text(title, style: Theme.of(context).textTheme.titleMedium),
           actions: [
-            FilledButton(onPressed: onCancel, child: Text(cancelText)),
-            FilledButton.tonal(onPressed: onAccept, child: Text(acceptText)),
+            FilledButton.tonal(onPressed: onCancel, child: Text(cancelText)),
+            FilledButton(onPressed: onAccept, child: Text(acceptText)),
           ],
           actionsAlignment: MainAxisAlignment.spaceEvenly,
         ),
