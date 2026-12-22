@@ -1,3 +1,4 @@
+import 'package:grocery_flutter/pages/view/social/social_group_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -64,6 +65,7 @@ class MyApp extends StatelessWidget {
         '/invite-person': (context) => const PersonInvitePage(),
         '/received-invites': (context) => const ReceivedInvitesPage(),
         '/sent-invites': (context) => const SentInvitesPage(),
+        '/social': (context) => const SocialGroupPage(),
         '/settings': (context) => const SettingsPage(),
         '/view-grocery-list': (context) => GroceryListHistoryPage(),
         '/create-list-redirect': (context) => const CreateListContainer(),

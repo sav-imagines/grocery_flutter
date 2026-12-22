@@ -26,7 +26,7 @@ class _MyHomePageState extends State<MyHomePage> {
             label: 'Grocery list',
           ),
           NavigationDestination(icon: Icon(Icons.book), label: 'Recipes'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Social'),
+          // NavigationDestination(icon: Icon(Icons.person), label: 'Social'),
         ],
         onDestinationSelected: (int index) {
           setState(() {
@@ -38,7 +38,7 @@ class _MyHomePageState extends State<MyHomePage> {
         0 => const RequestsPage(),
         1 => ViewGroceryListsPage(),
         2 => const RecipesPage(),
-        3 => const SocialGroupPage(),
+        // 3 => const SocialGroupPage(),
         _ => const Align(
           alignment: Alignment.center,
           child: Text('What happen??? :<<'),

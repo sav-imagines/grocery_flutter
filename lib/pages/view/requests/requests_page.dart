@@ -1,3 +1,4 @@
+import 'package:grocery_flutter/components/socialTabIcon.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -72,7 +73,10 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
   Widget build(BuildContext context) {
     final requestedItems = ref.watch(getRequestedItemsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Requests')),
+      appBar: AppBar(
+        title: const Text('Requests'),
+        actions: [const SocialTabIcon()],
+      ),
       floatingActionButton: Column(
         spacing: 12,
         mainAxisAlignment: MainAxisAlignment.end,

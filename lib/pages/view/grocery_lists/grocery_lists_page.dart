@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:grocery_flutter/components/socialTabIcon.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/helpers/time_delta.dart';
@@ -49,7 +50,10 @@ class _ViewGroceryListsPageState extends ConsumerState<ConsumerStatefulWidget> {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Grocery lists')),
+      appBar: AppBar(
+        title: const Text('Grocery lists'),
+        actions: [const SocialTabIcon()],
+      ),
       body: switch (lists) {
         AsyncData(:final value) =>
           value.isEmpty
