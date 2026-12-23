@@ -33,20 +33,10 @@ class MyApp extends StatelessWidget {
 
   static const storage = FlutterSecureStorage();
 
-  ThemeData getTheme(Brightness lightness) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: color,
-      brightness: lightness,
-    );
-    return ThemeData(
-      brightness: lightness,
-      colorScheme: colorScheme,
-      // scaf: AppBarTheme(
-      //   foregroundColor: colorScheme.onSurface,
-      //   backgroundColor: colorScheme.surface,
-      // ),
-    );
-  }
+  ThemeData getTheme(Brightness lightness) => ThemeData(
+    brightness: lightness,
+    colorScheme: ColorScheme.fromSeed(seedColor: color, brightness: lightness),
+  );
 
   @override
   Widget build(BuildContext context) {
