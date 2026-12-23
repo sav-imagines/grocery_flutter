@@ -31,6 +31,11 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
   final TextEditingController instructionsController = TextEditingController();
   final TextEditingController searchQueryController = TextEditingController();
 
+  bool attemptedLaunch = false;
+
+  String? Function(String?)? emptyValidator(String message) =>
+      (s) => attemptedLaunch ? ((s?.isEmpty ?? true) ? message : null) : null;
+
   final ImagePicker _picker = ImagePicker();
   final _formKey = GlobalKey<FormState>();
 
@@ -46,12 +51,18 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
   int currentPage = 0;
   String query = "";
 
+  // String? Function(String?)
+
   bool canSubmit() {
     return (_formKey.currentState?.validate() ?? false) &&
         selectedIngredients.isNotEmpty;
   }
 
   Future<void> submit() async {
+    if (!attemptedLaunch) setState(() => attemptedLaunch = true);
+
+    if (!canSubmit()) return;
+
     final response = await createRecipe(
       CreateRecipeModel(
         name: nameController.text,
@@ -254,17 +265,15 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
             ),
             Form(
               key: _formKey,
-              autovalidateMode: AutovalidateMode.onUnfocus,
+              autovalidateMode:
+                  attemptedLaunch
+                      ? AutovalidateMode.always
+                      : AutovalidateMode.disabled,
               child: Column(
                 spacing: 10,
                 children: [
                   TextFormField(
-                    validator: (item) {
-                      if (item == null || item.isEmpty) {
-                        return "Name should not be empty";
-                      }
-                      return null;
-                    },
+                    validator: emptyValidator("Name should not be empty"),
                     controller: nameController,
                     decoration: const InputDecoration(
                       border: UnderlineInputBorder(),
@@ -273,12 +282,9 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
                   ),
                   TextFormField(
                     controller: descriptionController,
-                    validator: (item) {
-                      if (item == null || item.isEmpty) {
-                        return "Give a short description of the recipe.";
-                      }
-                      return null;
-                    },
+                    validator: emptyValidator(
+                      "Give a short description of the recipe.",
+                    ),
                     decoration: const InputDecoration(
                       border: UnderlineInputBorder(),
                       labelText: "Description",
@@ -286,12 +292,7 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
                   ),
                   TextFormField(
                     keyboardType: TextInputType.multiline,
-                    validator: (item) {
-                      if (item == null || item.isEmpty) {
-                        return "A recipe needs instructions :)";
-                      }
-                      return null;
-                    },
+                    validator: emptyValidator("A recipe needs instructions :)"),
                     maxLines: 15,
                     minLines: 1,
                     controller: instructionsController,
@@ -371,10 +372,8 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
                       ],
                     ),
                   ),
-                  FilledButton(
-                    onPressed: canSubmit() ? () => submit() : null,
-                    child: const Text("Submit"),
-                  ),
+
+                  FilledButton(onPressed: submit, child: const Text("Submit")),
                 ],
               ),
             ),

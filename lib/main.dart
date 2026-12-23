@@ -8,7 +8,6 @@ import 'package:grocery_flutter/pages/complex_forms/edit_category/edit_category_
 import 'package:grocery_flutter/pages/simple_forms/create_category/create_category_page.dart';
 import 'package:grocery_flutter/pages/simple_forms/create_list_item/create_list_item_page.dart';
 import 'package:grocery_flutter/pages/complex_forms/create_recipe/create_recipe_page.dart';
-import 'package:grocery_flutter/pages/simple_forms/create_recipe_item/create_recipe_item_page.dart';
 import 'package:grocery_flutter/pages/simple_forms/request_item/request_item_page.dart';
 import 'package:grocery_flutter/pages/view/grocery_list_info/grocery_list_info_page.dart';
 import 'package:grocery_flutter/pages/view/received_invites/received_invites_page.dart';
@@ -70,7 +69,6 @@ class MyApp extends StatelessWidget {
         '/create-list': (context) => const CreateListPage(),
         '/create-list-item': (context) => const CreateItemPage(),
         '/create-recipe': (context) => const CreateRecipePage(),
-        '/create-recipe-item': (context) => CreateRecipeItemPage(),
         '/create-category': (context) => const CreateCategoryPage(),
         '/request-item': (context) => const RequestItemPage(),
         '/edit-category': (context) => EditCategoryPage(),
