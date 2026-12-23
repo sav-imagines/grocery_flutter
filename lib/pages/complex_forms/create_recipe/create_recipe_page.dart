@@ -1,5 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
+import 'package:grocery_flutter/components/create_item_select_category_dialog.dart';
+import 'package:grocery_flutter/http/grocery-list/grocery_list_controller.dart';
+import 'package:grocery_flutter/http/requests/request_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -331,9 +334,21 @@ class _CreateRecipePageState extends ConsumerState<CreateRecipePage> {
                             ),
                             IconButton(
                               onPressed: () {
-                                Navigator.of(
-                                  context,
-                                ).pushNamed("/create-recipe-item");
+                                showDialog(
+                                  context: context,
+                                  builder:
+                                      (context) =>
+                                          CreateItemSelectCategoryDialog((x) {
+                                            ref.invalidate(
+                                              getItemsInGroupProvider,
+                                            );
+                                            ref.invalidate(
+                                              getRequestedItemsProvider,
+                                            );
+                                            ref.invalidate(getAllListsProvider);
+                                            ref.invalidate(searchItemsProvider);
+                                          }),
+                                );
                               },
                               icon: Icon(Icons.add),
                             ),

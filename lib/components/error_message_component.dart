@@ -6,7 +6,7 @@ class ErrorMessageComponent extends StatelessWidget {
   final String? title;
   const ErrorMessageComponent({super.key, required this.message, this.title});
 
-  copyError() async {
+  void copyError() async {
     await Clipboard.setData(ClipboardData(text: message));
   }
 
