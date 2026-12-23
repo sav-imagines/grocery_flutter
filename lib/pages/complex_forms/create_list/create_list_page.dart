@@ -140,6 +140,7 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CategorySelectCard(
+                  ref: ref,
                   category: category,
                   onIncrement: (id) {
                     updateItemQuantity(id, 1);
@@ -147,13 +148,11 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
                   onDecrement: (id) {
                     updateItemQuantity(id, -1);
                   },
-                  onCreateItem: () {
-                    if (mounted) {
-                      Navigator.of(context).pushNamed(
-                        '/create-list-item',
-                        // arguments: CreateItemArgs(category.id, currentState),
-                      );
-                    }
+                  onCreateItem: (ShortItem item) {
+                    if (!mounted) return;
+                    setState(() {
+                      category.items.add(item);
+                    });
                   },
                   onEditCategory:
                       () => editDialog(
@@ -197,6 +196,49 @@ class _CreateListPageState extends ConsumerState<CreateListPage> {
                         ),
                         pop(context),
                         "Category '${category.name}'",
+                      ),
+                  onEditItem:
+                      (ShortItem item) => editDialog(
+                        context,
+                        (String newName) async {
+                          if (newName != item.name && newName.isNotEmpty) {
+                            final result = await renameItem(item.id, newName);
+                            if (!context.mounted) return;
+                            if (!result.isSuccess) {
+                              showError(context, (result as RequestError));
+                              return;
+                            } else {
+                              ref.invalidate(getItemsInGroupProvider);
+                              ref.invalidate(getRequestedItemsProvider);
+                              ref.invalidate(getAllListsProvider);
+                              setState(() {
+                                item.name = newName;
+                              });
+                              Navigator.of(context).pop();
+                            }
+                          }
+                        },
+                        () => showConfirmation(
+                          context,
+                          () async {
+                            final result = await deleteItem(item.id);
+                            if (!context.mounted) return;
+                            if (!result.isSuccess) {
+                              showError(context, (result as RequestError));
+                              return;
+                            }
+                            setState(() => category.items.remove(item));
+                            ref.invalidate(getItemsInGroupProvider);
+                            ref.invalidate(getRequestedItemsProvider);
+                            ref.invalidate(getAllListsProvider);
+                            Navigator.of(context).pop();
+                            Navigator.of(context).pop();
+                          },
+                          pop(context),
+                          "Delete '${item.name}'?",
+                        ),
+                        pop(context),
+                        "Item '${item.name}'",
                       ),
                 ),
               ],

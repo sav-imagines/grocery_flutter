@@ -50,6 +50,7 @@ class RecipeSelectCard extends StatelessWidget {
                     onDecrement: () => onDecrement(idx),
                     onIncrement: () => onIncrement(idx),
                     onRemove: null,
+                    onLongpress: null,
                   ),
             ],
           ),

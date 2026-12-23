@@ -135,6 +135,7 @@ class _RequestsPageState extends ConsumerState<RequestsPage> {
                               item.quantity > 0 ? item.quantity - 1 : 0,
                             );
                           },
+                          onLongpress: null,
                         );
                       },
                     ),

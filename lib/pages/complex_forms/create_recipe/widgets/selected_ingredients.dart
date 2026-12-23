@@ -27,6 +27,7 @@ class SelectedIngredients extends StatelessWidget {
                 onRemove: () => onRemoveItem(e),
                 onDecrement: () => onDecrementItem(i),
                 onIncrement: () => onIncrementItem(i),
+                onLongpress: null,
               ),
             )
             .toList(),

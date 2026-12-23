@@ -1,6 +1,6 @@
 class ShortItem {
   final String id;
-  final String name;
+  String name;
   int quantity;
 
   ShortItem({required this.id, required this.name, this.quantity = 0});

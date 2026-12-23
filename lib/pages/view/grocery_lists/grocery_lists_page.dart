@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:grocery_flutter/http/item/item_controller.dart';
+import 'package:grocery_flutter/http/requests/request_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:grocery_flutter/helpers/time_delta.dart';
@@ -48,6 +50,7 @@ class _ViewGroceryListsPageState extends ConsumerState<ConsumerStatefulWidget> {
         });
       }
     }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Grocery lists')),
       body: switch (lists) {
@@ -66,7 +69,11 @@ class _ViewGroceryListsPageState extends ConsumerState<ConsumerStatefulWidget> {
                 ),
               )
               : RefreshIndicator(
-                onRefresh: () => ref.refresh(getAllListsProvider.future),
+                onRefresh: () async {
+                  ref.invalidate(getItemsInGroupProvider);
+                  ref.invalidate(getRequestedItemsProvider);
+                  return await ref.refresh(getAllListsProvider.future);
+                },
                 child: ListView(
                   padding: EdgeInsets.all(10),
                   children: <Widget>[

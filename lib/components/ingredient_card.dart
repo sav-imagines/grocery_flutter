@@ -6,6 +6,7 @@ class IngredientCard extends StatelessWidget {
   final void Function()? onIncrement;
   final void Function()? onDecrement;
   final void Function()? onRemove;
+  final void Function()? onLongpress;
 
   const IngredientCard({
     super.key,
@@ -13,6 +14,7 @@ class IngredientCard extends StatelessWidget {
     required this.onDecrement,
     required this.onIncrement,
     required this.onRemove,
+    required this.onLongpress,
   });
 
   @override
@@ -29,6 +31,7 @@ class IngredientCard extends StatelessWidget {
         // color: Theme.of(context).buttonTheme.colorScheme!.onSecondary,
       ),
       child: GestureDetector(
+        onLongPress: onLongpress,
         onTap: switch (info.quantity) {
           0 => () => onIncrement!(),
           1 => () => onDecrement!(),
