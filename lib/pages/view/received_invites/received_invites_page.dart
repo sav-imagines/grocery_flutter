@@ -46,25 +46,36 @@ class _ReceivedInvitesPageState extends ConsumerState<ReceivedInvitesPage> {
       body: RefreshIndicator(
         onRefresh: () async => ref.refresh(getMyInvitesProvider.future),
         child: switch (invites) {
-          AsyncData(:final value) when value.isEmpty => Center(
-            child: Center(
-              child: Text("You haven't been invited to any groups."),
+        AsyncData(:final value) when value.isEmpty => 
+        Center(
+child:
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+              Text("You haven't been invited to any groups."),
+              FilledButton(
+                onPressed: () {
+                  Navigator.of(context).pushNamed('/create-group');
+                },
+                child: const Text("Create a group"),
             ),
-          ),
-          AsyncData(:final value) => ListView(
-            padding: EdgeInsets.all(10),
-            children: [
-              Column(
-                spacing: 20,
-                children:
-                    value
-                        .map(
-                          (e) => InviteCard(
-                            invite: e,
-                            onAccept: () async {
-                              var result = await acceptInvite(e);
-                              if (!context.mounted) return;
-                              if (result is RequestSuccess) {
+          ]
+        ),
+        ),
+        AsyncData(:final value) => ListView(
+          padding: EdgeInsets.all(10),
+          children: [
+            Column(
+              spacing: 20,
+              children:
+              value
+              .map(
+              (e) => InviteCard(
+                  invite: e,
+                  onAccept: () async {
+                    var result = await acceptInvite(e);
+                    if (!context.mounted) return;
+                    if (result is RequestSuccess) {
                                 if (context.mounted) {
                                   Navigator.of(
                                     context,
@@ -73,36 +84,27 @@ class _ReceivedInvitesPageState extends ConsumerState<ReceivedInvitesPage> {
                               } else {
                                 showError(context, result as RequestError);
                               }
-                            },
-                            onReject: () async {
-                              var result = await rejectInvite(e);
-                              if (!context.mounted) return;
-                              if (result is RequestSuccess) {
+                  },
+                  onReject: () async {
+                    var result = await rejectInvite(e);
+                    if (!context.mounted) return;
+                    if (result is RequestSuccess) {
                                 setState(() {
                                   value.remove(e);
                                 });
                               } else {
                                 showError(context, result as RequestError);
                               }
-                            },
-                          ),
-                        )
-                        .toList(),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: FilledButton(
-                  onPressed: () {
-                    Navigator.of(context).pushNamed('/create-group');
                   },
-                  child: const Text("Create a group"),
                 ),
-              ),
-            ],
-          ),
-          AsyncError(:final error) => ErrorWidget(error),
-          AsyncLoading() => const Center(child: CircularProgressIndicator()),
-        },
+              )
+              .toList(),
+            ),
+          ],
+        ),
+        AsyncError(:final error) => ErrorWidget(error),
+        AsyncLoading() => const Center(child: CircularProgressIndicator()),
+      },
       ),
     );
   }
